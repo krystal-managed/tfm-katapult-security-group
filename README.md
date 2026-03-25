@@ -8,8 +8,9 @@ module "security_group" {
 
   name = "Security Group"
   vm_ids = ["vm-1234"]
-  enable_web = false
-  
+
+  enable_web = true
+
   rules_in = [
     {
         ports = 3306
@@ -38,28 +39,25 @@ module "security_group" {
 
 # Inputs
 
-| Name            | Description                                                  | Type          | Default | Required |
-|-----------------|--------------------------------------------------------------|---------------|---------|----------|
-| `name`          | Name of security group                                       | `string`      |         | **Yes**  |
-| `vm_ids`        | List of VM IDs to attach group to                            | `list(string)` |        | **Yes**  |
-| `enable_web`    | Enable Web traffic (all ipv4/ipv6 http/https)                | `bool`        | `false` | No       |
-| `enable_krystal` | Enable SSH access from Krystal hosts                        | `bool`        | `true`  | No       |
-| `enable_zabbix` | Enable Zabbix access from Krystal hosts                      | `bool`        | `true`  | No       |
-| `rules_in`      | Create bespoke inbound rules (see below table for more info) | `list`        | `false` | No       |
-| `rules_out`     | Create bespoke outbound rules (see below table for more info) | `list`       | `false` | No       |
+| Name             | Description                                                   | Type           | Default | Required |
+| ---------------- | ------------------------------------------------------------- | -------------- | ------- | -------- |
+| `name`           | Name of security group                                        | `string`       |         | **Yes**  |
+| `vm_ids`         | List of VM IDs to attach group to                             | `list(string)` |         | **Yes**  |
+| `enable_web`     | Enable Web traffic (all ipv4/ipv6 http/https)                 | `bool`         | `false` | No       |
+| `enable_krystal` | Enable SSH access from Krystal hosts                          | `bool`         | `true`  | No       |
+| `enable_zabbix`  | Enable Zabbix access from Krystal hosts                       | `bool`         | `true`  | No       |
+| `rules_in`       | Create bespoke inbound rules (see below table for more info)  | `list`         | `false` | No       |
+| `rules_out`      | Create bespoke outbound rules (see below table for more info) | `list`         | `false` | No       |
 
 Common rules can be created automatically using the various `enable_*` variables listed above, for creating bespoke rules see below.
 
 # Rules
 When creating rules, use the following variables:
-| Name             | Description                                                         | Type           | Default                | Required |
-|------------------|---------------------------------------------------------------------|----------------|------------------------|----------|
-| `notes`          | Description for rule being created                                  | `string`       |                        | **Yes**  |
-| `ports`          | Specifies port(s)                                                   | `string`       | `"0"` (All ports)      | No       |
-| `protocol`       | Specify protocol of the rule                                        | `string`       | `"TCP"`                | No       |
-| `targets`        | IPs/address lists rule should be applied to                         | `list(string)` |                        | **Yes**  |
+| Name       | Description                                 | Type           | Default           | Required |
+| ---------- | ------------------------------------------- | -------------- | ----------------- | -------- |
+| `notes`    | Description for rule being created          | `string`       |                   | **Yes**  |
+| `ports`    | Specifies port(s)                           | `string`       | `"0"` (All ports) | No       |
+| `protocol` | Specify protocol of the rule                | `string`       | `"TCP"`           | No       |
+| `targets`  | IPs/address lists rule should be applied to | `list(string)` |                   | **Yes**  |
 
 The module will by default allow all outbound traffic, this can be overwritten by using the rules_out variable.
-
-
-
