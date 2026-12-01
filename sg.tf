@@ -33,6 +33,7 @@ resource "katapult_security_group" "sg" {
   dynamic "inbound_rule" {
     for_each = length(local.rules_in) > 0 ? local.rules_in : []
     content {
+      action   = try(inbound_rule.value.action, "allow")
       protocol = try(inbound_rule.value.protocol, "TCP")
       ports    = try(inbound_rule.value.ports, null)
       targets  = inbound_rule.value.targets
@@ -43,6 +44,7 @@ resource "katapult_security_group" "sg" {
   dynamic "outbound_rule" {
     for_each = length(local.rules_out) > 0 ? local.rules_out : []
     content {
+      action   = try(inbound_rule.value.action, "allow")
       protocol = try(outbound_rule.value.protocol, "TCP")
       ports    = try(outbound_rule.value.ports, null)
       targets  = outbound_rule.value.targets
