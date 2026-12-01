@@ -57,6 +57,7 @@ When creating rules, use the following variables:
 | ---------- | ------------------------------------------- | -------------- | ----------------- | -------- |
 | `notes`    | Description for rule being created          | `string`       |                   | **Yes**  |
 | `ports`    | Specifies port(s)                           | `string`       | `"0"` (All ports) | No       |
+| `action`   | Allow/deny                                  | `string`       | `"allow"`         | No       |
 | `protocol` | Specify protocol of the rule                | `string`       | `"TCP"`           | No       |
 | `targets`  | IPs/address lists rule should be applied to | `list(string)` |                   | **Yes**  |
 
